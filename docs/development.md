@@ -33,7 +33,7 @@ The GUI also accepts `-SourceFolder /tmp/src -DestinationPath /tmp/dst` as launc
 ## Releases
 
 Maintainer only. Needs `gh` logged in and the Sparkle EdDSA private key in Keychain
-(account `macos-clean-slate`). A Developer ID Application certificate and a `notarytool`
+(account `macos-clean-slate`), or an exported key file passed as `SPARKLE_KEY_FILE`. A Developer ID Application certificate and a `notarytool`
 profile (`clean-slate-notary`) are used when present; otherwise the build is ad-hoc signed.
 
 | Command | What it does |

@@ -21,7 +21,9 @@ preflight() {
   command -v gh >/dev/null && echo "  gh: ok" || { echo "  gh: missing"; ok=1; }
   gh auth status >/dev/null 2>&1 && echo "  gh auth: ok" || { echo "  gh auth: missing"; ok=1; }
   local bin; bin="$("$SCRIPT_DIR/sparkle-tools.sh")"
-  if "$bin/generate_keys" --account "$SPARKLE_ACCOUNT" -p >/dev/null 2>&1; then
+  if [[ -n "${SPARKLE_KEY_FILE:-}" && -f "$SPARKLE_KEY_FILE" ]]; then
+    echo "  Sparkle key file: ok"
+  elif "$bin/generate_keys" --account "$SPARKLE_ACCOUNT" -p >/dev/null 2>&1; then
     echo "  Sparkle key '$SPARKLE_ACCOUNT': ok"
   else
     echo "  Sparkle key '$SPARKLE_ACCOUNT': missing (generate_keys --account $SPARKLE_ACCOUNT)"; ok=1
