@@ -3,9 +3,16 @@ import SwiftUI
 
 struct CleanApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @ObservedObject private var model = AppModel.shared
+
+    /// The menu bar icon is shown only while automatic cleaning is on (and the user hasn't
+    /// turned it off in Settings). Removing the icon with ⌘-drag never turns cleaning off.
+    private var showsMenuBarIcon: Binding<Bool> {
+        Binding(get: { model.autoCleanEnabled && model.showMenuBarIcon }, set: { _ in })
+    }
 
     var body: some Scene {
-        MenuBarExtra {
+        MenuBarExtra(isInserted: showsMenuBarIcon) {
             MenuContent(model: AppModel.shared)
         } label: {
             Image(systemName: "rectangle")

@@ -83,6 +83,10 @@ struct SettingsView: View {
             Toggle("Skip items with labels", isOn: $model.skipLabeled)
                 .font(.system(size: 11))
                 .toggleStyle(.checkbox)
+
+            Toggle("Show menu bar icon", isOn: $model.showMenuBarIcon)
+                .font(.system(size: 11))
+                .toggleStyle(.checkbox)
         }
         .controlSize(.small)
         .padding(16)

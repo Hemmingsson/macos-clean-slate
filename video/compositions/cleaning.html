@@ -31,10 +31,10 @@
     }
     #cl-menu {
       position: absolute;
-      left: 1140px;
-      top: 84px;
-      width: 675px;
-      height: 352px;
+      left: 1252px;
+      top: 62px;
+      width: 563px;
+      height: 367px;
     }
     .cl-menu-card {
       position: absolute;
@@ -48,26 +48,37 @@
       position: absolute;
       left: 0;
       top: 0;
-      width: 675px;
-      height: 352px;
+      width: 563px;
+      height: 367px;
       object-fit: cover;
     }
     #cl-press {
       position: absolute;
-      left: 13px;
-      top: 85px;
-      width: 649px;
-      height: 48px;
+      left: 10px;
+      top: 58px;
+      width: 543px;
+      height: 52px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.28);
       box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9);
+    }
+    #cl-prefs {
+      position: absolute;
+      left: 8px;
+      top: 185px;
+      width: 547px;
+      height: 48px;
+      border: 4px solid #6a3fc4;
+      border-radius: 12px;
+      background: rgba(106, 63, 196, 0.16);
+      box-shadow: 0 0 0 5px rgba(106, 63, 196, 0.2);
     }
     #cl-stage {
       position: absolute;
       left: 105px;
       top: 462px;
       width: 1710px;
-      height: 560px;
+      height: 573px;
       border-radius: 28px;
       overflow: hidden;
       background: #1c1c1e;
@@ -78,14 +89,14 @@
       left: 0;
       top: 0;
       width: 1710px;
-      height: 560px;
+      height: 573px;
       object-fit: cover;
     }
   </style>
   <div id="root" data-composition-id="cleaning" data-width="1920" data-height="1080">
     <div class="cl-state" id="cl-a">
       <h2>Click once.</h2>
-      <p>“Clean now” — right from the menu bar.</p>
+      <p>Just hit “Clean now”.</p>
     </div>
     <div class="cl-state" id="cl-b">
       <h2>Desktop, cleared.</h2>
@@ -93,7 +104,7 @@
     </div>
     <div class="cl-state" id="cl-c">
       <h2>Nothing is deleted.</h2>
-      <p>Files are moved, never removed — and downloads in progress stay right where they are.</p>
+      <p>Files are moved, never removed — downloads in progress stay put.</p>
     </div>
 
     <div id="cl-menu">
@@ -117,32 +128,23 @@
           src="assets/menu-after.mp4"
           data-start="6.6"
           data-duration="3"
+          data-media-start="0.3"
           data-track-index="3"
           muted
           playsinline
         ></video>
+        <div id="cl-prefs" style="opacity: 0"></div>
       </div>
     </div>
 
     <div id="cl-stage">
       <video
-        id="cl-finder-1"
+        id="cl-finder"
         class="clip"
         src="assets/finder.mp4"
         data-start="0"
-        data-duration="6"
-        data-media-start="0.6"
-        data-track-index="2"
-        muted
-        playsinline
-      ></video>
-      <video
-        id="cl-finder-2"
-        class="clip"
-        src="assets/finder.mp4"
-        data-start="6"
-        data-duration="3.6"
-        data-media-start="9.4"
+        data-duration="9.6"
+        data-media-start="0"
         data-track-index="2"
         muted
         playsinline
@@ -166,6 +168,7 @@
     tl.fromTo("#cl-c", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 6.3);
     // menu returns: Last clean: just now
     tl.fromTo("#cl-menu-b", { opacity: 0, y: -24, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 6.55);
+    tl.fromTo("#cl-prefs", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 7.3);
     // exit
     tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power1.in" }, 9.2);
     window.__timelines["cleaning"] = tl;

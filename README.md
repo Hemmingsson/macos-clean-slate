@@ -71,7 +71,8 @@ from then on and starts with your Mac.
 - Name clashes become `Notes 2.txt`. Nothing is overwritten or deleted
 - **Quit** keeps the schedule for next login, **Quit & Stop cleaning** turns it off
 
-Choose **Preferences…** in the menu bar to change settings.
+Choose **Preferences…** in the menu bar to change settings. Prefer no icon? Untick
+**Show menu bar icon** and open Clean again to show the window.
 
 ## Development
 

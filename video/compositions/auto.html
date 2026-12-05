@@ -19,8 +19,8 @@
       position: absolute;
       left: 105px;
       top: 196px;
-      width: 1500px;
-      font-size: 38px;
+      width: 1710px;
+      font-size: 36px;
       line-height: 1.3;
       color: #6e6e73;
     }
@@ -120,12 +120,12 @@
   </style>
   <div id="root" data-composition-id="auto" data-width="1920" data-height="1080">
     <h2 id="au-head">Then forget about it.</h2>
-    <p id="au-sub">Press <b>Start &amp; Hide</b> once — Clean runs by itself and starts at login.</p>
+    <p id="au-sub">Press <b>Start &amp; Hide</b> — Clean leaves the Dock, lives in the menu bar, starts at login.</p>
 
     <div id="au-shot">
       <img src="assets/tab-status.png" alt="Clean Preferences, Status tab" />
-      <div class="au-ring" id="au-r1" style="left: 46px; top: 266px; width: 258px; height: 66px"></div>
-      <div class="au-badge" id="au-b1" style="left: 304px; top: 266px">1</div>
+      <div class="au-ring" id="au-r1" style="left: 44px; top: 262px; width: 254px; height: 70px"></div>
+      <div class="au-badge" id="au-b1" style="left: 62px; top: 262px">1</div>
     </div>
 
     <div id="au-note">
@@ -161,8 +161,8 @@
     ["#au-f1", "#au-f2", "#au-f3", "#au-f4"].forEach((s, i) => {
       tl.fromTo(s, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.6 + i * 0.18);
     });
-    tl.fromTo("#au-cap3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 4.5);
-    tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power1.in" }, 5.6);
+    tl.fromTo("#au-cap3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 4.2);
+    tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power1.in" }, 6.0);
     window.__timelines["auto"] = tl;
   </script>
 </template>

@@ -15,6 +15,7 @@ final class AppModel: ObservableObject {
         static let autoClean = "AutoCleanEnabled"
         static let lastClean = "LastCleanDate"
         static let sourceFolder = "SourceFolder"
+        static let showMenuBarIcon = "ShowMenuBarIcon"
     }
 
     private static let relativeFormatter: RelativeDateTimeFormatter = {
@@ -34,6 +35,9 @@ final class AppModel: ObservableObject {
     }
     @Published var skipLabeled: Bool {
         didSet { UserDefaults.standard.set(skipLabeled, forKey: Key.skipLabeled) }
+    }
+    @Published var showMenuBarIcon: Bool {
+        didSet { UserDefaults.standard.set(showMenuBarIcon, forKey: Key.showMenuBarIcon) }
     }
     @Published var autoCleanEnabled: Bool {
         didSet { UserDefaults.standard.set(autoCleanEnabled, forKey: Key.autoClean) }
@@ -55,6 +59,7 @@ final class AppModel: ObservableObject {
         frequency = defaults.string(forKey: Key.frequency).flatMap(Frequency.init(rawValue:)) ?? .daily
         skipLabeled = defaults.bool(forKey: Key.skipLabeled)
         autoCleanEnabled = defaults.bool(forKey: Key.autoClean)
+        showMenuBarIcon = defaults.object(forKey: Key.showMenuBarIcon) as? Bool ?? true
         lastCleanDate = defaults.object(forKey: Key.lastClean) as? Date
     }
 

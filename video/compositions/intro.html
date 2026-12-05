@@ -73,7 +73,7 @@
     <div class="in-chip" id="in-c7" style="left: 330px; top: 790px">Slides.key</div>
     <div class="in-chip" id="in-c8" style="left: 1560px; top: 760px">Archive.zip</div>
     <div class="in-chip" id="in-c9" style="left: 720px; top: 880px">Receipt.pdf</div>
-    <div class="in-chip" id="in-c10" style="left: 90px; top: 250px">Untitled folder</div>
+    <div class="in-chip" id="in-c10" style="left: 90px; top: 345px">Untitled folder</div>
 
     <img id="in-icon" src="assets/icon.png" alt="Clean app icon" />
     <h1 id="in-title">Clean</h1>
@@ -93,7 +93,7 @@
       ["in-c7", 330, 790],
       ["in-c8", 1560, 760],
       ["in-c9", 720, 880],
-      ["in-c10", 90, 250],
+      ["in-c10", 90, 345],
     ];
     chips.forEach(([id, x, y], i) => {
       const el = document.getElementById(id);
@@ -101,12 +101,6 @@
       const h = el.offsetHeight || 60;
       const dx = 960 - (x + w / 2);
       const dy = 280 - (y + h / 2);
-      tl.fromTo(
-        "#" + id,
-        { opacity: 0, scale: 0.9, x: 0, y: 12 },
-        { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.5, ease: "power2.out" },
-        0.05 + i * 0.05,
-      );
       tl.fromTo(
         "#" + id,
         { opacity: 1, scale: 1, x: 0, y: 0 },
