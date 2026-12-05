@@ -1,0 +1,12 @@
+.DS_Store
+.build/
+.swiftpm/
+build/
+dist/*
+!dist/*.md
+tools/sparkle/
+.claude/
+node_modules/
+video/renders/
+video/.hyperframes/
+*.mov
