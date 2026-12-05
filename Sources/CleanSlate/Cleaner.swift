@@ -5,24 +5,29 @@ enum Grouping: String, CaseIterable, Sendable {
     case none, day, week, month, year
 
     /// Name of the subfolder for `date`, or nil when items are not grouped.
+    /// Matches the original Clean: "2025 November 12", "2025 November", "2025 Week 46", "2025".
     func folderName(for date: Date, calendar: Calendar = .current) -> String? {
+        func format(_ pattern: String, _ cal: Calendar) -> String {
+            let f = DateFormatter()
+            f.locale = Locale(identifier: "en_US_POSIX")
+            f.calendar = cal
+            f.timeZone = cal.timeZone
+            f.dateFormat = pattern
+            return f.string(from: date)
+        }
         switch self {
         case .none:
             return nil
         case .day:
-            let c = calendar.dateComponents([.year, .month, .day], from: date)
-            return String(format: "%04ld-%02ld-%02ld", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+            return format("yyyy MMMM dd", calendar)
         case .week:
             var iso = Calendar(identifier: .iso8601)
             iso.timeZone = calendar.timeZone
-            let c = iso.dateComponents([.yearForWeekOfYear, .weekOfYear], from: date)
-            return String(format: "%04ld-W%02ld", c.yearForWeekOfYear ?? 0, c.weekOfYear ?? 0)
+            return format("YYYY 'Week' ww", iso)
         case .month:
-            let c = calendar.dateComponents([.year, .month], from: date)
-            return String(format: "%04ld-%02ld", c.year ?? 0, c.month ?? 0)
+            return format("yyyy MMMM", calendar)
         case .year:
-            let c = calendar.dateComponents([.year], from: date)
-            return String(format: "%04ld", c.year ?? 0)
+            return format("yyyy", calendar)
         }
     }
 }
