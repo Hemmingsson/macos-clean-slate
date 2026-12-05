@@ -1,0 +1,144 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #1d1d1f;
+    }
+    .in-chip {
+      position: absolute;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      font-size: 30px;
+      font-weight: 400;
+      color: #3a3a3c;
+      white-space: nowrap;
+    }
+    #in-icon {
+      position: absolute;
+      left: 810px;
+      top: 130px;
+      width: 300px;
+      height: 300px;
+      filter: drop-shadow(0 22px 34px rgba(60, 30, 120, 0.28));
+    }
+    #in-title {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      top: 450px;
+      text-align: center;
+      font-size: 150px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+    #in-tag {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      top: 650px;
+      text-align: center;
+      font-size: 56px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: #3a3a3c;
+    }
+    #in-tag b {
+      font-weight: 700;
+      color: #6a3fc4;
+    }
+    #in-sub {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      top: 880px;
+      text-align: center;
+      font-size: 34px;
+      color: #6e6e73;
+    }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div class="in-chip" id="in-c1" style="left: 280px; top: 210px">Budget.xlsx</div>
+    <div class="in-chip" id="in-c2" style="left: 1360px; top: 160px">Photo.jpg</div>
+    <div class="in-chip" id="in-c3" style="left: 150px; top: 520px">Notes.txt</div>
+    <div class="in-chip" id="in-c4" style="left: 1450px; top: 470px">Screenshot 2026-12-05.png</div>
+    <div class="in-chip" id="in-c5" style="left: 520px; top: 90px">Invoice.pdf</div>
+    <div class="in-chip" id="in-c6" style="left: 1130px; top: 760px">Old Project</div>
+    <div class="in-chip" id="in-c7" style="left: 330px; top: 790px">Slides.key</div>
+    <div class="in-chip" id="in-c8" style="left: 1560px; top: 760px">Archive.zip</div>
+    <div class="in-chip" id="in-c9" style="left: 720px; top: 880px">Receipt.pdf</div>
+    <div class="in-chip" id="in-c10" style="left: 90px; top: 250px">Untitled folder</div>
+
+    <img id="in-icon" src="assets/icon.png" alt="Clean app icon" />
+    <h1 id="in-title">Clean</h1>
+    <p id="in-tag">Clean your desktop with <b>one click</b>&nbsp;—<br />or automatically every day.</p>
+    <p id="in-sub">A tiny menu-bar app for macOS</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Chips: a messy desktop that gets pulled into the icon.
+    const chips = [
+      ["in-c1", 280, 210],
+      ["in-c2", 1360, 160],
+      ["in-c3", 150, 520],
+      ["in-c4", 1450, 470],
+      ["in-c5", 520, 90],
+      ["in-c6", 1130, 760],
+      ["in-c7", 330, 790],
+      ["in-c8", 1560, 760],
+      ["in-c9", 720, 880],
+      ["in-c10", 90, 250],
+    ];
+    chips.forEach(([id, x, y], i) => {
+      const el = document.getElementById(id);
+      const w = el.offsetWidth || 220;
+      const h = el.offsetHeight || 60;
+      const dx = 960 - (x + w / 2);
+      const dy = 280 - (y + h / 2);
+      tl.fromTo(
+        "#" + id,
+        { opacity: 0, scale: 0.9, x: 0, y: 12 },
+        { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.5, ease: "power2.out" },
+        0.05 + i * 0.05,
+      );
+      tl.fromTo(
+        "#" + id,
+        { opacity: 1, scale: 1, x: 0, y: 0 },
+        { opacity: 0, scale: 0.25, x: dx, y: dy, duration: 0.85, ease: "power3.in", immediateRender: false },
+        0.85 + i * 0.045,
+      );
+    });
+    tl.fromTo(
+      "#in-icon",
+      { opacity: 0, scale: 0.72 },
+      { opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" },
+      1.45,
+    );
+    tl.fromTo(
+      "#in-title",
+      { opacity: 0, y: 24, filter: "blur(8px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power3.out" },
+      1.9,
+    );
+    tl.fromTo(
+      "#in-tag",
+      { opacity: 0, y: 22 },
+      { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" },
+      2.5,
+    );
+    tl.fromTo(
+      "#in-sub",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.8, ease: "power2.out" },
+      3.2,
+    );
+    tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power1.in" }, 4.55);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

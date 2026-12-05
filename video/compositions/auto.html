@@ -1,0 +1,168 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #1d1d1f;
+    }
+    #au-head {
+      position: absolute;
+      left: 105px;
+      top: 86px;
+      font-size: 84px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+    }
+    #au-sub {
+      position: absolute;
+      left: 105px;
+      top: 196px;
+      width: 1500px;
+      font-size: 38px;
+      line-height: 1.3;
+      color: #6e6e73;
+    }
+    #au-sub b {
+      color: #1d1d1f;
+    }
+    #au-shot {
+      position: absolute;
+      left: 105px;
+      top: 340px;
+      width: 972px;
+      height: 378px;
+    }
+    #au-shot img {
+      position: absolute;
+      inset: 0;
+      width: 972px;
+      height: 378px;
+      border-radius: 24px;
+      box-shadow: 0 30px 70px rgba(20, 20, 50, 0.32), 0 0 0 1px rgba(0, 0, 0, 0.16);
+    }
+    .au-ring {
+      position: absolute;
+      border: 4px solid #6a3fc4;
+      border-radius: 16px;
+      background: rgba(106, 63, 196, 0.12);
+      box-shadow: 0 0 0 6px rgba(106, 63, 196, 0.18);
+    }
+    .au-badge {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      margin-left: -26px;
+      margin-top: -26px;
+      border-radius: 50%;
+      background: #6a3fc4;
+      color: #fff;
+      font-size: 28px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(60, 30, 120, 0.35);
+    }
+    .au-cap {
+      position: absolute;
+      font-size: 32px;
+      line-height: 1.3;
+      color: #3a3a3c;
+    }
+    .au-cap b {
+      color: #1d1d1f;
+    }
+    #au-note {
+      position: absolute;
+      left: 1135px;
+      top: 340px;
+      width: 683px;
+      height: 171px;
+    }
+    #au-note img {
+      position: absolute;
+      inset: 0;
+      width: 683px;
+      height: 171px;
+      border-radius: 30px;
+      box-shadow: 0 24px 54px rgba(20, 60, 90, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.12);
+    }
+    #au-chips {
+      position: absolute;
+      left: 105px;
+      top: 800px;
+      display: flex;
+      gap: 20px;
+    }
+    .au-chip {
+      padding: 18px 34px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+      font-size: 34px;
+      font-weight: 400;
+      color: #3a3a3c;
+      white-space: nowrap;
+    }
+    #au-freq-label {
+      position: absolute;
+      left: 105px;
+      top: 742px;
+      font-size: 28px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6e6e73;
+      font-weight: 700;
+    }
+  </style>
+  <div id="root" data-composition-id="auto" data-width="1920" data-height="1080">
+    <h2 id="au-head">Then forget about it.</h2>
+    <p id="au-sub">Press <b>Start &amp; Hide</b> once — Clean runs by itself and starts at login.</p>
+
+    <div id="au-shot">
+      <img src="assets/tab-status.png" alt="Clean Preferences, Status tab" />
+      <div class="au-ring" id="au-r1" style="left: 46px; top: 266px; width: 258px; height: 66px"></div>
+      <div class="au-badge" id="au-b1" style="left: 304px; top: 266px">1</div>
+    </div>
+
+    <div id="au-note">
+      <img src="assets/notification.png" alt="macOS notification: Login Item Added" />
+      <div class="au-badge" id="au-b2" style="left: 683px; top: 0px">2</div>
+    </div>
+    <p class="au-cap" id="au-cap2" style="left: 1135px; top: 560px; width: 685px">
+      <b>Starts at login.</b> macOS confirms it — and you can manage it any time in Login Items.
+    </p>
+
+    <div id="au-freq-label">Runs every…</div>
+    <div id="au-chips">
+      <div class="au-chip" id="au-f1">hour</div>
+      <div class="au-chip" id="au-f2">day</div>
+      <div class="au-chip" id="au-f3">week</div>
+      <div class="au-chip" id="au-f4">month</div>
+    </div>
+    <p class="au-cap" id="au-cap3" style="left: 1135px; top: 700px; width: 685px">
+      <b>Quit &amp; Stop cleaning</b> switches it all off — whenever you want.
+    </p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#au-head", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.2);
+    tl.fromTo("#au-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.5);
+    tl.fromTo("#au-shot", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.7);
+    tl.fromTo("#au-r1", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 1.4);
+    tl.fromTo("#au-b1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 1.5);
+    tl.fromTo("#au-note", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 2.2);
+    tl.fromTo("#au-b2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 2.8);
+    tl.fromTo("#au-cap2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.0);
+    tl.fromTo("#au-freq-label", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 3.5);
+    ["#au-f1", "#au-f2", "#au-f3", "#au-f4"].forEach((s, i) => {
+      tl.fromTo(s, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.6 + i * 0.18);
+    });
+    tl.fromTo("#au-cap3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 4.5);
+    tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power1.in" }, 5.6);
+    window.__timelines["auto"] = tl;
+  </script>
+</template>

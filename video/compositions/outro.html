@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #1d1d1f;
+    }
+    #ou-icon {
+      position: absolute;
+      left: 810px;
+      top: 150px;
+      width: 300px;
+      height: 300px;
+      filter: drop-shadow(0 22px 34px rgba(60, 30, 120, 0.28));
+    }
+    #ou-title {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      top: 470px;
+      text-align: center;
+      font-size: 150px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+    #ou-line {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      top: 700px;
+      text-align: center;
+      font-size: 46px;
+      letter-spacing: -0.01em;
+      color: #1d1d1f;
+    }
+    #ou-line span {
+      color: #6a3fc4;
+      padding: 0 16px;
+    }
+    #ou-sub {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      top: 800px;
+      text-align: center;
+      font-size: 34px;
+      color: #6e6e73;
+    }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <img id="ou-icon" src="assets/icon.png" alt="Clean app icon" />
+    <h2 id="ou-title">Clean</h2>
+    <p id="ou-line">Free &amp; open source<span>·</span>MIT<span>·</span>macOS 14+<span>·</span>Apple Silicon &amp; Intel</p>
+    <p id="ou-sub">A native SwiftUI re-creation of the 2015 Mac App Store classic.</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 0);
+    tl.fromTo("#ou-icon", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 0.1);
+    tl.fromTo("#ou-title", { opacity: 0, y: 20, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 0.4);
+    tl.fromTo("#ou-line", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.9);
+    tl.fromTo("#ou-sub", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power2.out" }, 1.5);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

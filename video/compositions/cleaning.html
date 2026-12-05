@@ -1,0 +1,173 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #1d1d1f;
+    }
+    .cl-state {
+      position: absolute;
+      left: 105px;
+      top: 96px;
+      width: 990px;
+    }
+    .cl-state h2 {
+      font-size: 84px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+    }
+    .cl-state p {
+      margin-top: 22px;
+      font-size: 38px;
+      line-height: 1.3;
+      color: #6e6e73;
+      max-width: 940px;
+    }
+    .cl-state p b {
+      color: #1d1d1f;
+      font-weight: 700;
+    }
+    #cl-menu {
+      position: absolute;
+      left: 1140px;
+      top: 84px;
+      width: 675px;
+      height: 352px;
+    }
+    .cl-menu-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 28px 60px rgba(20, 20, 60, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.12);
+      background: #0b5a80;
+    }
+    .cl-menu-card video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 675px;
+      height: 352px;
+      object-fit: cover;
+    }
+    #cl-press {
+      position: absolute;
+      left: 13px;
+      top: 85px;
+      width: 649px;
+      height: 48px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9);
+    }
+    #cl-stage {
+      position: absolute;
+      left: 105px;
+      top: 462px;
+      width: 1710px;
+      height: 560px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #1c1c1e;
+      box-shadow: 0 30px 70px rgba(20, 20, 50, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.14);
+    }
+    #cl-stage video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1710px;
+      height: 560px;
+      object-fit: cover;
+    }
+  </style>
+  <div id="root" data-composition-id="cleaning" data-width="1920" data-height="1080">
+    <div class="cl-state" id="cl-a">
+      <h2>Click once.</h2>
+      <p>“Clean now” — right from the menu bar.</p>
+    </div>
+    <div class="cl-state" id="cl-b">
+      <h2>Desktop, cleared.</h2>
+      <p>Everything moves into one folder, <b>grouped by date</b>.</p>
+    </div>
+    <div class="cl-state" id="cl-c">
+      <h2>Nothing is deleted.</h2>
+      <p>Files are moved, never removed — and downloads in progress stay right where they are.</p>
+    </div>
+
+    <div id="cl-menu">
+      <div class="cl-menu-card" id="cl-menu-a" style="opacity: 0">
+        <video
+          id="cl-menu-before"
+          class="clip"
+          src="assets/menu-before.mp4"
+          data-start="0"
+          data-duration="2.4"
+          data-track-index="3"
+          muted
+          playsinline
+        ></video>
+        <div id="cl-press"></div>
+      </div>
+      <div class="cl-menu-card" id="cl-menu-b" style="opacity: 0">
+        <video
+          id="cl-menu-after"
+          class="clip"
+          src="assets/menu-after.mp4"
+          data-start="6.6"
+          data-duration="3"
+          data-track-index="3"
+          muted
+          playsinline
+        ></video>
+      </div>
+    </div>
+
+    <div id="cl-stage">
+      <video
+        id="cl-finder-1"
+        class="clip"
+        src="assets/finder.mp4"
+        data-start="0"
+        data-duration="6"
+        data-media-start="0.6"
+        data-track-index="2"
+        muted
+        playsinline
+      ></video>
+      <video
+        id="cl-finder-2"
+        class="clip"
+        src="assets/finder.mp4"
+        data-start="6"
+        data-duration="3.6"
+        data-media-start="9.4"
+        data-track-index="2"
+        muted
+        playsinline
+      ></video>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // entrance
+    tl.fromTo("#cl-stage", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.1);
+    tl.fromTo("#cl-a", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.25);
+    tl.fromTo("#cl-menu-a", { opacity: 0, y: -24, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 0.3);
+    // press highlight on "Clean now" then the menu dismisses
+    tl.fromTo("#cl-press", { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power1.out" }, 1.7);
+    tl.fromTo("#cl-menu-a", { opacity: 1, scale: 1 }, { opacity: 0, scale: 0.97, duration: 0.35, ease: "power2.in", immediateRender: false }, 2.0);
+    // text state A -> B (files move at ~2.2s of the clip)
+    tl.fromTo("#cl-a", { opacity: 1, y: 0 }, { opacity: 0, y: -18, duration: 0.4, ease: "power2.in", immediateRender: false }, 2.45);
+    tl.fromTo("#cl-b", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 2.9);
+    // B -> C
+    tl.fromTo("#cl-b", { opacity: 1, y: 0 }, { opacity: 0, y: -18, duration: 0.4, ease: "power2.in", immediateRender: false }, 5.9);
+    tl.fromTo("#cl-c", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 6.3);
+    // menu returns: Last clean: just now
+    tl.fromTo("#cl-menu-b", { opacity: 0, y: -24, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 6.55);
+    // exit
+    tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power1.in" }, 9.2);
+    window.__timelines["cleaning"] = tl;
+  </script>
+</template>
