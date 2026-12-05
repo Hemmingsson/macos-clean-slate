@@ -13,7 +13,7 @@ struct CleanApp: App {
 
     var body: some Scene {
         MenuBarExtra(isInserted: showsMenuBarIcon) {
-            MenuContent(model: AppModel.shared)
+            MenuContent(model: model)
         } label: {
             Image(systemName: "rectangle")
         }

@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Status tab: two push buttons, left-aligned.
 struct StatusView: View {
-    @ObservedObject var model: AppModel
+    let model: AppModel
     /// Called after "Start & Hide" so the preferences window can close.
     var onHide: () -> Void
 

@@ -1,6 +1,7 @@
 import AppKit
+import CleanSlateCore
+import Combine
 import Foundation
-import SwiftUI
 
 /// Shared app state: persisted preferences, the auto-clean scheduler and the UI-facing clean actions.
 @MainActor
@@ -47,7 +48,7 @@ final class AppModel: ObservableObject {
     }
     /// Ticks every 30 s so relative times in the menu stay current.
     @Published private(set) var now = Date()
-    @Published private(set) var isCleaning = false
+    private var isCleaning = false
 
     private var timer: Timer?
     private var wakeObserver: NSObjectProtocol?
@@ -73,8 +74,12 @@ final class AppModel: ObservableObject {
             ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Desktop", isDirectory: true)
     }
 
+    /// The archive folder. `~` is expanded; a relative path is taken relative to the home folder.
     var destinationURL: URL {
-        URL(fileURLWithPath: (destinationPath as NSString).expandingTildeInPath, isDirectory: true)
+        let path = (destinationPath as NSString).expandingTildeInPath
+        let home = FileManager.default.homeDirectoryForCurrentUser
+        return URL(fileURLWithPath: path, isDirectory: true, relativeTo: path.hasPrefix("/") ? nil : home)
+            .absoluteURL
     }
 
     var lastCleanText: String {
@@ -146,10 +151,9 @@ final class AppModel: ObservableObject {
         NSWorkspace.shared.open(url)
     }
 
-    /// Runs the cleaner on a background thread. Interactive runs alert on errors; automatic runs only log them.
-    @discardableResult
-    func runClean(interactive: Bool) async -> CleanResult? {
-        guard !isCleaning else { return nil }
+    /// Runs the cleaner off the main thread. Interactive runs alert on errors; automatic runs only log them.
+    private func runClean(interactive: Bool) async {
+        guard !isCleaning else { return }
         isCleaning = true
         let cleaner = makeCleaner()
         let date = Date()
@@ -167,7 +171,6 @@ final class AppModel: ObservableObject {
                 }
             }
         }
-        return result
     }
 
     private func showErrors(_ errors: [String]) {

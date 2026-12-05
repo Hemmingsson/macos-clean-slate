@@ -61,6 +61,7 @@ Choose **Preferences…** in the menu bar to change settings. Prefer no icon? Un
 ## Development
 
 ```sh
+swift test
 ./scripts/build.sh --install
 ```
 

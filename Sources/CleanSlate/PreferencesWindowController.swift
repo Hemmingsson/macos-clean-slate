@@ -12,13 +12,7 @@ final class PreferencesWindowController: NSObject, NSToolbarDelegate, NSWindowDe
     enum Tab: String, CaseIterable {
         case status, settings, info
 
-        var title: String {
-            switch self {
-            case .status: return "Status"
-            case .settings: return "Settings"
-            case .info: return "Info"
-            }
-        }
+        var title: String { rawValue.capitalized }
 
         var identifier: NSToolbarItem.Identifier {
             NSToolbarItem.Identifier(rawValue)
@@ -28,7 +22,6 @@ final class PreferencesWindowController: NSObject, NSToolbarDelegate, NSWindowDe
             switch self {
             case .status:
                 return NSImage(systemSymbolName: "lightswitch.on", accessibilityDescription: title)
-                    ?? NSImage(systemSymbolName: "power", accessibilityDescription: title)
             case .settings:
                 return NSImage(systemSymbolName: "gearshape.fill", accessibilityDescription: title)
             case .info:
@@ -43,7 +36,6 @@ final class PreferencesWindowController: NSObject, NSToolbarDelegate, NSWindowDe
 
     private let window: NSWindow
     private let toolbar: NSToolbar
-    private var currentTab: Tab = .status
 
     private override init() {
         window = NSWindow(
@@ -93,7 +85,6 @@ final class PreferencesWindowController: NSObject, NSToolbarDelegate, NSWindowDe
     }
 
     func select(_ tab: Tab, animated: Bool = true) {
-        currentTab = tab
         toolbar.selectedItemIdentifier = tab.identifier
 
         let hosting = contentView(for: tab)

@@ -1,25 +1,12 @@
-// make_icon.swift — "starry" app icon direction for Clean Slate (round 2).
+// make_icon.swift — draws the Clean Slate app icon and writes AppIcon.iconset + AppIcon.icns.
 //
-// Usage:  swift tools/icons/starry/make_icon.swift build/icons/starry
-//   -> build/icons/starry/AppIcon.iconset/*.png  (16 … 512 at @1x and @2x)
-//   -> build/icons/starry/AppIcon.icns           (via /usr/bin/iconutil)
-//   -> build/icons/starry/icon_1024.png, icon_32.png, icon_16.png  (convenience copies)
+// Usage:  swift tools/make_icon.swift <outdir>
+//   -> <outdir>/AppIcon.iconset/*.png  (16 … 512 at @1x and @2x)
+//   -> <outdir>/AppIcon.icns           (via /usr/bin/iconutil)
 //
-// Design: a light aluminium squircle body (top-lit, two-pass soft shadow) holding a
-// thin black glass bezel and a night-sky screen. The sky is a deep-blue gradient with a
-// bluer diagonal galaxy band (rising +24°) and a warm golden heart, a seeded field of dust
-// and small stars, and four warm four-point "sparkle" stars. Everything is procedural.
-//
-// Round 2 (tools/icons/starry/FIXES_round2.md) changes: per-corner n = 3.2 continuous
-// corners, thinner bezel, recessed glass, sparser field, bluer band with a warm heart,
-// lighter sky, body bottom darkening, a dedicated 16 px hero-star rule, and tuned edges.
-// Round 3 (FIXES_round3.md) changes: screen gradients derive from the real screen rect (fixes
-// the hard dark strip at the top of the screen), softer inner shadow plus a bottom glass catch,
-// tighter hero halos, a brighter bezel top highlight, and a body top-lip highlight.
-// Round 4 (FIXES_round4.md) changes, ≤ 32 px paths only: hero stars snapped to pixel centres
-// (32 px: (336,688) and (688,368)); 16 px uses one off-centre hero at (608,608), arm 150, with a
-// bigger core and halo; 16 px body gradient is lighter and its outer stroke is darker. Nothing
-// at ≥ 64 px changed.
+// Design: a light aluminium continuous-corner body holding a thin black bezel and a night-sky
+// screen (deep-blue gradient, a diagonal galaxy band with a warm centre, seeded dust and a few
+// warm four-point stars). Sizes of 32 px and below use simplified, pixel-snapped variants.
 //
 // Everything is drawn in a 1024-unit design space mapped to each target pixel size
 // through S(), so shadow offsets and blurs scale predictably.
@@ -601,12 +588,6 @@ for entry in entries {
     writePNG(image(forPixels: entry.pixels), to: iconsetDir.appendingPathComponent(entry.name))
 }
 print("wrote \(entries.count) PNGs to \(iconsetDir.path)")
-
-// Convenience copies for review
-for (name, pixels) in [("icon_1024.png", 1024), ("icon_32.png", 32), ("icon_16.png", 16)] {
-    writePNG(image(forPixels: pixels), to: outDir.appendingPathComponent(name))
-}
-print("wrote icon_1024.png, icon_32.png, icon_16.png to \(outDir.path)")
 
 try? fm.removeItem(at: icnsURL)
 let iconutil = Process()

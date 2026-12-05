@@ -3,9 +3,9 @@ import ServiceManagement
 
 /// Launch-at-login handling: SMAppService first, LaunchAgent plist as a fallback.
 enum LoginItem {
-    static let bundleID = Bundle.main.bundleIdentifier ?? "lol.mattias.clean"
+    private static let bundleID = Bundle.main.bundleIdentifier ?? "lol.mattias.clean-slate"
 
-    static var launchAgentURL: URL {
+    private static var launchAgentURL: URL {
         FileManager.default.homeDirectoryForCurrentUser
             .appendingPathComponent("Library/LaunchAgents/\(bundleID).plist")
     }

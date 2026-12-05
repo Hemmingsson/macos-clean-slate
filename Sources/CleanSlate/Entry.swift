@@ -1,3 +1,4 @@
+import CleanSlateCore
 import Foundation
 
 /// Process entry point. `--clean-once` runs the cleaning engine headlessly (for tests and scripting);
@@ -15,7 +16,7 @@ enum Entry {
 }
 
 enum CLI {
-    static let usage = "usage: Clean --clean-once --source DIR --dest DIR [--group none|day|week|month|year] [--skip-labels]"
+    static let usage = "usage: CleanSlate --clean-once --source DIR --dest DIR [--group none|day|week|month|year] [--skip-labels]"
 
     static func runOnce(arguments: [String]) -> Int32 {
         var source: String?
