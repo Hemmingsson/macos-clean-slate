@@ -21,7 +21,7 @@ Nothing is deleted. The useful file you need next week is still one click away, 
 Desktop starts every day empty.
 
 A native re-creation of [Clean](https://apps.apple.com/app/clean/id418412301) by Median Tech,
-a little app many of us used for a decade. The original hasn't been updated since 2015 and
+a little app I've used for over a decade. The original hasn't been updated since 2015 and
 is Intel-only, so it now needs Rosetta. This version is rebuilt in SwiftUI and runs natively
 on Apple Silicon and Intel.
 
