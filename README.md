@@ -9,7 +9,7 @@ or automatically every day.
 
 <a href="https://github.com/Hemmingsson/macos-clean/releases/latest"><img src="https://img.shields.io/github/v/tag/Hemmingsson/macos-clean?label=latest" alt="Latest version"></a>
 <img src="https://img.shields.io/badge/macOS-14%2B-111111" alt="macOS 14 or later">
-<img src="https://img.shields.io/badge/Swift-native-F05138" alt="Native Swift app">
+<img src="https://img.shields.io/badge/written%20in-Swift-F05138" alt="Written in Swift">
 
 </div>
 
@@ -20,10 +20,10 @@ A tiny menu bar app that moves everything on your Desktop into a folder, sorted 
 Nothing is deleted. The useful file you need next week is still one click away, and your
 Desktop starts every day empty.
 
-A native re-creation of [Clean](https://apps.apple.com/app/clean/id418412301) by Median Tech,
+A re-creation of [Clean](https://apps.apple.com/app/clean/id418412301) by Median Tech,
 a little app I've used for over a decade. The original hasn't been updated since 2015 and
-is Intel-only, so it now needs Rosetta. This version is rebuilt in SwiftUI and runs natively
-on Apple Silicon and Intel.
+is Intel-only, so it now needs Rosetta. This version is written in Swift
+and runs on Apple Silicon and Intel.
 
 <p align="center">
   <a href="docs/demo.mp4"><img src="docs/demo.webp" width="100%" alt="Clean moving the files on a Desktop into a dated folder"></a><br>

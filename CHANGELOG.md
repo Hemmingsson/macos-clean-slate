@@ -12,4 +12,4 @@ First release of the re-creation.
 - Never overwrites: name clashes become `Name 2.ext`
 - Starts at login after Start & Hide
 - Automatic updates with Sparkle
-- Native universal app for Apple Silicon and Intel, macOS 14+
+- Written in Swift, universal app for Apple Silicon and Intel, macOS 14+
