@@ -12,12 +12,10 @@ struct StatusView: View {
                 model.startAndHide()
                 onHide()
             }
-            .glassButton(prominent: true)
 
             Button("Clean now") {
                 model.cleanNow()
             }
-            .glassButton()
 
             Spacer(minLength: 0)
         }

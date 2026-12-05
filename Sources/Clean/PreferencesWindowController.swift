@@ -59,9 +59,6 @@ final class PreferencesWindowController: NSObject, NSToolbarDelegate, NSWindowDe
         window.isReleasedWhenClosed = false
         window.delegate = self
         window.toolbarStyle = .preference
-        // See-through window: the desktop shows through a vibrant material.
-        window.isOpaque = false
-        window.backgroundColor = .clear
 
         toolbar.delegate = self
         toolbar.displayMode = .iconAndLabel
@@ -102,7 +99,7 @@ final class PreferencesWindowController: NSObject, NSToolbarDelegate, NSWindowDe
         let hosting = contentView(for: tab)
         hosting.layoutSubtreeIfNeeded()
         let contentSize = NSSize(width: Self.contentWidth, height: hosting.fittingSize.height)
-        window.contentView = Self.vibrantContainer(around: hosting)
+        window.contentView = hosting
         let oldFrame = window.frame
         var newFrame = window.frameRect(forContentRect: NSRect(origin: .zero, size: contentSize))
         newFrame.origin = NSPoint(x: oldFrame.minX, y: oldFrame.maxY - newFrame.height)
@@ -115,33 +112,6 @@ final class PreferencesWindowController: NSObject, NSToolbarDelegate, NSWindowDe
         } else {
             window.setFrame(newFrame, display: true)
         }
-    }
-
-    /// Wraps the SwiftUI content in a see-through background: Liquid Glass on macOS 26+,
-    /// a vibrant behind-window material before that.
-    private static func vibrantContainer(around content: NSView) -> NSView {
-        content.translatesAutoresizingMaskIntoConstraints = false
-        if #available(macOS 26.0, *) {
-            let glass = NSGlassEffectView()
-            glass.style = .regular
-            // Mostly solid: a hint of the desktop shows through.
-            glass.tintColor = NSColor.windowBackgroundColor.withAlphaComponent(0.7)
-            glass.cornerRadius = 0
-            glass.contentView = content
-            return glass
-        }
-        let background = NSVisualEffectView()
-        background.material = .sidebar
-        background.blendingMode = .behindWindow
-        background.state = .active
-        background.addSubview(content)
-        NSLayoutConstraint.activate([
-            content.leadingAnchor.constraint(equalTo: background.leadingAnchor),
-            content.trailingAnchor.constraint(equalTo: background.trailingAnchor),
-            content.topAnchor.constraint(equalTo: background.topAnchor),
-            content.bottomAnchor.constraint(equalTo: background.bottomAnchor),
-        ])
-        return background
     }
 
     private func contentView(for tab: Tab) -> NSView {

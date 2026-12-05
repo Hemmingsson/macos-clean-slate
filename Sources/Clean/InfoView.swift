@@ -34,7 +34,6 @@ struct InfoView: View {
                 .multilineTextAlignment(.center)
 
             CheckForUpdatesView(updater: Updates.shared.updater)
-                .glassButton()
                 .controlSize(.small)
                 .padding(.top, 6)
         }
