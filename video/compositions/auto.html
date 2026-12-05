@@ -80,13 +80,13 @@
       left: 1135px;
       top: 340px;
       width: 683px;
-      height: 171px;
+      height: 181px;
     }
     #au-note img {
       position: absolute;
       inset: 0;
       width: 683px;
-      height: 171px;
+      height: 181px;
       border-radius: 30px;
       box-shadow: 0 24px 54px rgba(20, 60, 90, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.12);
     }
@@ -121,10 +121,10 @@
   </style>
   <div id="root" data-composition-id="auto" data-width="1920" data-height="1080">
     <h2 id="au-head">Then forget about it.</h2>
-    <p id="au-sub">Press <b>Start &amp; Hide</b> — Clean leaves the Dock, lives in the menu bar, starts at login.</p>
+    <p id="au-sub">Press <b>Start &amp; Hide</b> — Clean Slate leaves the Dock, lives in the menu bar, starts at login.</p>
 
     <div id="au-shot">
-      <img src="assets/tab-status.png" alt="Clean Preferences, Status tab" />
+      <img src="assets/tab-status.png" alt="Clean Slate Preferences, Status tab" />
       <div class="au-ring" id="au-r1" style="left: 44px; top: 262px; width: 254px; height: 70px"></div>
       <div class="au-badge" id="au-b1" style="left: 62px; top: 262px">1</div>
     </div>
@@ -133,7 +133,7 @@
       <img src="assets/notification.png" alt="macOS notification: Login Item Added" />
       <div class="au-badge" id="au-b2" style="left: 683px; top: 0px">2</div>
     </div>
-    <p class="au-cap" id="au-cap2" style="left: 1135px; top: 560px; width: 685px">
+    <p class="au-cap" id="au-cap2" style="left: 1135px; top: 574px; width: 685px">
       <b>Starts at login.</b> macOS confirms it — and you can manage it any time in Login Items.
     </p>
 
@@ -157,13 +157,13 @@
     tl.fromTo("#au-b1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 1.5);
     tl.fromTo("#au-note", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 2.2);
     tl.fromTo("#au-b2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 2.8);
-    tl.fromTo("#au-cap2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.0);
+    tl.fromTo("#au-cap2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 2.9);
     tl.fromTo("#au-freq-label", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 3.5);
     ["#au-f1", "#au-f2", "#au-f3", "#au-f4"].forEach((s, i) => {
       tl.fromTo(s, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.6 + i * 0.18);
     });
-    tl.fromTo("#au-cap3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 4.2);
-    tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power1.in" }, 6.0);
+    tl.fromTo("#au-cap3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 4.0);
+    tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power1.in" }, 7.2);
     window.__timelines["auto"] = tl;
   </script>
 </template>
