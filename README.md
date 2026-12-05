@@ -4,8 +4,8 @@
 
 # Clean Slate
 
-Clean your desktop with one click, <br>
-or automatically every day.
+Your desktop, cleared. <br>
+Your files, archived by date.
 
 <a href="https://github.com/Hemmingsson/macos-clean-slate/releases/latest"><img src="https://img.shields.io/github/v/tag/Hemmingsson/macos-clean-slate?label=latest" alt="Latest version"></a>
 <img src="https://img.shields.io/badge/macOS-14%2B-111111" alt="macOS 14 or later">
@@ -16,9 +16,9 @@ or automatically every day.
 <br>
 <br>
 
-A tiny menu bar app that moves everything on your Desktop into a folder, sorted by month.
+A tiny menu bar app that moves everything on your Desktop into a folder, sorted by date.
 Nothing is deleted. The useful file you need next week is still one click away, and your
-Desktop starts every day empty.
+Desktop stays clear. Clean with one click, or on a schedule.
 
 A re-creation of [Clean](https://apps.apple.com/app/clean/id418412301) by Median Tech,
 a little app I've used for over a decade. The original hasn't been updated since 2015 and

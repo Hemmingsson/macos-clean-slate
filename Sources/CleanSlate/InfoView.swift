@@ -20,7 +20,7 @@ struct InfoView: View {
             Text("Version \(Self.version)")
                 .font(.system(size: 11))
 
-            Text("Clean your desktop with one click or clean automatically every day.")
+            Text("Your desktop, cleared. Your files, archived by date.")
                 .font(.system(size: 11))
                 .multilineTextAlignment(.center)
 
