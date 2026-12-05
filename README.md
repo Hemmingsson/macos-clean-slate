@@ -7,7 +7,7 @@
 Your desktop, cleared. <br>
 Your files, archived by date.
 
-<a href="https://github.com/Hemmingsson/macos-clean-slate/releases/latest"><img src="https://img.shields.io/github/v/tag/Hemmingsson/macos-clean-slate?label=latest" alt="Latest version"></a>
+<a href="https://github.com/Hemmingsson/macos-clean-slate/releases/latest"><img src="https://img.shields.io/github/v/release/Hemmingsson/macos-clean-slate?label=latest" alt="Latest version"></a>
 <img src="https://img.shields.io/badge/macOS-14%2B-111111" alt="macOS 14 or later">
 <img src="https://img.shields.io/badge/written%20in-Swift-F05138" alt="Written in Swift">
 
