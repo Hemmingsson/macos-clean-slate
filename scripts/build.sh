@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Build Clean as a universal (Apple Silicon + Intel) app bundle: build/Clean.app.
+# Build Clean Slate as a universal (Apple Silicon + Intel) app bundle: "build/Clean Slate.app".
 #
 # Usage:
-#   ./scripts/build.sh            build build/Clean.app
-#   ./scripts/build.sh --install  also replace ~/Applications/Clean.app with it
+#   ./scripts/build.sh            build "build/Clean Slate.app"
+#   ./scripts/build.sh --install  also replace "~/Applications/Clean Slate.app" with it
 #
 # Signs with a Developer ID Application identity when one is installed
 # (hardened runtime + timestamp), otherwise ad-hoc.
@@ -21,13 +21,13 @@ for arg in "$@"; do
   esac
 done
 
-APP="build/Clean.app"
+APP="build/Clean Slate.app"
 ICNS="build/AppIcon.icns"
 ARCHS=(--arch arm64 --arch x86_64)
 
 swift build -c release "${ARCHS[@]}"
 BIN_DIR="$(swift build -c release "${ARCHS[@]}" --show-bin-path)"
-[[ -x "$BIN_DIR/Clean" ]] || { echo "error: executable not found in $BIN_DIR" >&2; exit 1; }
+[[ -x "$BIN_DIR/CleanSlate" ]] || { echo "error: executable not found in $BIN_DIR" >&2; exit 1; }
 [[ -d "$BIN_DIR/Sparkle.framework" ]] || { echo "error: Sparkle.framework not found in $BIN_DIR" >&2; exit 1; }
 
 # The icon is generated once and cached (delete build/AppIcon.icns to regenerate).
@@ -36,7 +36,7 @@ mkdir -p build
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Frameworks"
-cp "$BIN_DIR/Clean" "$APP/Contents/MacOS/Clean"
+cp "$BIN_DIR/CleanSlate" "$APP/Contents/MacOS/CleanSlate"
 ditto "$BIN_DIR/Sparkle.framework" "$APP/Contents/Frameworks/Sparkle.framework"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp "$ICNS" "$APP/Contents/Resources/AppIcon.icns"
@@ -64,7 +64,7 @@ codesign --verify --deep --strict "$APP"
 echo "built: $ROOT/$APP"
 
 if [[ "$INSTALL" -eq 1 ]]; then
-  DEST="$HOME/Applications/Clean.app"
+  DEST="$HOME/Applications/Clean Slate.app"
   mkdir -p "$HOME/Applications"
   rm -rf "$DEST"
   ditto "$APP" "$DEST"

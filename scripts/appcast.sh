@@ -10,7 +10,7 @@ source "$SCRIPT_DIR/sparkle-lib.sh"
 DIST_DIR="$ROOT/dist"
 UPDATES_DIR="$DIST_DIR/updates"
 
-[[ $# -eq 1 ]] || { echo "usage: $0 dist/Clean-<version>.zip" >&2; exit 2; }
+[[ $# -eq 1 ]] || { echo "usage: $0 dist/CleanSlate-<version>.zip" >&2; exit 2; }
 zip_path="$1"
 [[ "$zip_path" = /* ]] || zip_path="$ROOT/$zip_path"
 [[ -f "$zip_path" ]] || { echo "zip file not found: $zip_path" >&2; exit 1; }

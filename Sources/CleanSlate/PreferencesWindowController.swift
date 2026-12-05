@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// The "Clean Preferences" window: a titled NSWindow with a `.preference` NSToolbar whose
+/// The "Clean Slate Preferences" window: a titled NSWindow with a `.preference` NSToolbar whose
 /// selectable items swap the SwiftUI content and resize the window (top-left fixed).
 @MainActor
 final class PreferencesWindowController: NSObject, NSToolbarDelegate, NSWindowDelegate {
@@ -55,7 +55,7 @@ final class PreferencesWindowController: NSObject, NSToolbarDelegate, NSWindowDe
         toolbar = NSToolbar(identifier: "CleanPreferencesToolbar")
         super.init()
 
-        window.title = "Clean Preferences"
+        window.title = "Clean Slate Preferences"
         window.isReleasedWhenClosed = false
         window.delegate = self
         window.toolbarStyle = .preference

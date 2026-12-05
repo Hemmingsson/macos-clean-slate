@@ -163,7 +163,7 @@ final class AppModel: ObservableObject {
                 showErrors(result.errors)
             } else {
                 for error in result.errors {
-                    NSLog("Clean: %@", error)
+                    NSLog("Clean Slate: %@", error)
                 }
             }
         }

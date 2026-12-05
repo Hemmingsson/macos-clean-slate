@@ -17,7 +17,7 @@ MODE="${1:-publish}"
 
 preflight() {
   local ok=0
-  echo "Clean $MARKETING ($BUILD) → $GH_REPO $TAG"
+  echo "Clean Slate $MARKETING ($BUILD) → $GH_REPO $TAG"
   command -v gh >/dev/null && echo "  gh: ok" || { echo "  gh: missing"; ok=1; }
   gh auth status >/dev/null 2>&1 && echo "  gh auth: ok" || { echo "  gh auth: missing"; ok=1; }
   local bin; bin="$("$SCRIPT_DIR/sparkle-tools.sh")"
@@ -49,17 +49,17 @@ preflight
 
 if security find-identity -v -p codesigning 2>/dev/null | grep -q "Developer ID Application" \
    && xcrun notarytool history --keychain-profile "$NOTARY_PROFILE" >/dev/null 2>&1; then
-  ditto -c -k --keepParent build/Clean.app build/Clean-notarize.zip
-  xcrun notarytool submit build/Clean-notarize.zip --keychain-profile "$NOTARY_PROFILE" --wait
-  xcrun stapler staple build/Clean.app
+  ditto -c -k --keepParent "build/Clean Slate.app" build/CleanSlate-notarize.zip
+  xcrun notarytool submit build/CleanSlate-notarize.zip --keychain-profile "$NOTARY_PROFILE" --wait
+  xcrun stapler staple "build/Clean Slate.app"
 fi
 
 mkdir -p dist
 rm -f "$ZIP" "$STABLE_ZIP"
-ditto -c -k --sequesterRsrc --keepParent build/Clean.app "$ZIP"
+ditto -c -k --sequesterRsrc --keepParent "build/Clean Slate.app" "$ZIP"
 cp "$ZIP" "$STABLE_ZIP"
 "$SCRIPT_DIR/appcast.sh" "$ZIP"
-( cd dist && shasum -a 256 "$(basename "$ZIP")" Clean.zip > SHA256SUMS.txt )
+( cd dist && shasum -a 256 "$(basename "$ZIP")" CleanSlate.zip > SHA256SUMS.txt )
 cat dist/SHA256SUMS.txt
 
 if [[ "$MODE" == "--prepare" ]]; then
@@ -67,6 +67,6 @@ if [[ "$MODE" == "--prepare" ]]; then
 fi
 
 git push origin HEAD
-gh release create "$TAG" -R "$GH_REPO" --title "Clean $MARKETING" --notes-file "$NOTES" \
+gh release create "$TAG" -R "$GH_REPO" --title "Clean Slate $MARKETING" --notes-file "$NOTES" \
   "$ZIP" "$STABLE_ZIP" dist/appcast.xml "$NOTES" dist/SHA256SUMS.txt
 echo "published: https://github.com/$GH_REPO/releases/tag/$TAG"

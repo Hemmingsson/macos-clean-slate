@@ -5,17 +5,17 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Clean</string>
+	<string>Clean Slate</string>
 	<key>CFBundleExecutable</key>
-	<string>Clean</string>
+	<string>CleanSlate</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>lol.mattias.clean</string>
+	<string>lol.mattias.clean-slate</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Clean</string>
+	<string>Clean Slate</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -25,9 +25,9 @@
 	<key>LSMinimumSystemVersion</key>
 	<string>14.0</string>
 	<key>NSDesktopFolderUsageDescription</key>
-	<string>Clean moves the items on your Desktop into your cleaned-items folder.</string>
+	<string>Clean Slate moves the items on your Desktop into your archive folder.</string>
 	<key>NSDocumentsFolderUsageDescription</key>
-	<string>Clean stores cleaned items in a folder inside Documents.</string>
+	<string>Clean Slate stores archived items in a folder inside Documents.</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
@@ -39,7 +39,7 @@
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 	<key>SUFeedURL</key>
-	<string>https://github.com/Hemmingsson/macos-clean/releases/latest/download/appcast.xml</string>
+	<string>https://github.com/Hemmingsson/macos-clean-slate/releases/latest/download/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>0Yw9cCB2IqU4Y33OmTtjfzkdUQjq/LanUDRfvtrrnVs=</string>
 </dict>

@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="assets/icon.png" width="128" alt="Clean">
+<img src="assets/icon.png" width="128" alt="Clean Slate">
 
-# Clean
+# Clean Slate
 
 Clean your desktop with one click, <br>
 or automatically every day.
 
-<a href="https://github.com/Hemmingsson/macos-clean/releases/latest"><img src="https://img.shields.io/github/v/tag/Hemmingsson/macos-clean?label=latest" alt="Latest version"></a>
+<a href="https://github.com/Hemmingsson/macos-clean-slate/releases/latest"><img src="https://img.shields.io/github/v/tag/Hemmingsson/macos-clean-slate?label=latest" alt="Latest version"></a>
 <img src="https://img.shields.io/badge/macOS-14%2B-111111" alt="macOS 14 or later">
 <img src="https://img.shields.io/badge/written%20in-Swift-F05138" alt="Written in Swift">
 
@@ -26,7 +26,7 @@ is Intel-only, so it now needs Rosetta. This version is written in Swift
 and runs on Apple Silicon and Intel.
 
 <p align="center">
-  <a href="docs/demo.mp4"><img src="docs/demo.webp" width="100%" alt="Clean moving the files on a Desktop into a dated folder"></a><br>
+  <a href="docs/demo.mp4"><img src="docs/demo.webp" width="100%" alt="Clean Slate moving the files on a Desktop into a dated folder"></a><br>
   <small>Demo</small>
 </p>
 
@@ -35,17 +35,17 @@ and runs on Apple Silicon and Intel.
 
 macOS 14+ on Apple Silicon or Intel.
 
-1. Download [Clean.zip](https://github.com/Hemmingsson/macos-clean/releases/latest/download/Clean.zip).
-2. Unzip and move **Clean.app** to Applications.
+1. Download [CleanSlate.zip](https://github.com/Hemmingsson/macos-clean-slate/releases/latest/download/CleanSlate.zip).
+2. Unzip and move **Clean Slate.app** to Applications.
 3. Open it. The first time, macOS may say it can't verify the developer: open
    **System Settings → Privacy & Security** and click **Open Anyway**.
 4. Allow access to your Desktop and Documents folders when asked.
 
-Updates install from inside the app. [Release notes](https://github.com/Hemmingsson/macos-clean/releases/latest)
+Updates install from inside the app. [Release notes](https://github.com/Hemmingsson/macos-clean-slate/releases/latest)
 
 ## Use
 
-Pick your settings and click **Start & Hide**. Clean leaves the Dock, lives in the menu bar
+Pick your settings and click **Start & Hide**. Clean Slate leaves the Dock, lives in the menu bar
 from then on and starts with your Mac.
 
 - **Clean now** from the menu bar or the window
@@ -56,7 +56,7 @@ from then on and starts with your Mac.
 - **Quit** keeps the schedule for next login, **Quit & Stop cleaning** turns it off
 
 Choose **Preferences…** in the menu bar to change settings. Prefer no icon? Untick
-**Show menu bar icon** and open Clean again to show the window.
+**Show menu bar icon** and open Clean Slate again to show the window.
 
 ## Development
 

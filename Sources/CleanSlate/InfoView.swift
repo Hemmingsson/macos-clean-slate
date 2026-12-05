@@ -14,7 +14,7 @@ struct InfoView: View {
                 .frame(width: 64, height: 64)
                 .padding(.bottom, 4)
 
-            Text("Clean")
+            Text("Clean Slate")
                 .font(.system(size: 13, weight: .bold))
 
             Text("Version \(Self.version)")
@@ -28,7 +28,7 @@ struct InfoView: View {
                 .font(.system(size: 11, weight: .medium))
                 .padding(.top, 4)
 
-            Text("Re-created in SwiftUI for modern macOS.")
+            Text("Inspired by Clean (2015). Written in Swift.")
                 .font(.system(size: 10))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
