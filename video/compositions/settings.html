@@ -1,5 +1,6 @@
 <template>
   <style>
+    .st-ring, .st-badge { display: none !important; }
     #root {
       position: absolute;
       inset: 0;
@@ -127,7 +128,7 @@
   </style>
   <div id="root" data-composition-id="settings" data-width="1920" data-height="1080">
     <h2 id="st-head">Set it up once.</h2>
-    <p id="st-sub">Menu bar → <b>Preferences…</b></p>
+    <p id="st-sub"></p>
 
     <div id="st-shot">
       <img src="assets/tab-settings.png" alt="Clean Preferences, Settings tab" />
@@ -141,13 +142,6 @@
       <div class="st-badge" id="st-b4" style="left: 430px; top: 657px">4</div>
     </div>
 
-    <div id="st-shot2" style="opacity: 0">
-      <img src="assets/tab-info.png" alt="Clean Preferences, Info tab" />
-      <div class="st-ring" id="st-r5" style="left: 190px; top: 558px; width: 414px; height: 46px"></div>
-      <div class="st-ring" id="st-r6" style="left: 257px; top: 654px; width: 286px; height: 56px"></div>
-      <div class="st-badge" id="st-b5" style="left: 628px; top: 581px">1</div>
-      <div class="st-badge" id="st-b6" style="left: 574px; top: 682px">2</div>
-    </div>
 
     <div class="st-item" id="st-i1" style="top: 200px">
       <div class="st-badge">1</div>
@@ -169,16 +163,6 @@
       <h3>Skip labeled items</h3>
       <p>Leave Finder-tagged files alone.</p>
     </div>
-    <div class="st-item" id="st-i5" style="top: 200px; opacity: 0">
-      <div class="st-badge">1</div>
-      <h3>Who made it</h3>
-      <p>Created by Mattias Hemmingsson · version 1.0.0.</p>
-    </div>
-    <div class="st-item" id="st-i6" style="top: 372px; opacity: 0">
-      <div class="st-badge">2</div>
-      <h3>Check for Updates…</h3>
-      <p>Look for a newer version.</p>
-    </div>
     <div id="st-note"><b>Name clash?</b> It becomes “Notes 2.txt” — nothing is ever overwritten.</div>
   </div>
   <script>
@@ -198,15 +182,7 @@
     });
     tl.fromTo("#st-r4", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.in", immediateRender: false }, 4.7);
     tl.fromTo("#st-note", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 4.8);
-    // swap to the Info tab
-    tl.fromTo(["#st-shot", "#st-i1", "#st-i2", "#st-i3", "#st-i4", "#st-note"], { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "power2.in", immediateRender: false }, 7.3);
-    tl.fromTo("#st-shot2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 7.7);
-    [["5", 8.2], ["6", 9.0]].forEach(([n, t]) => {
-      tl.fromTo("#st-i" + n, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, t);
-      tl.fromTo("#st-r" + n, { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, t);
-      tl.fromTo("#st-b" + n, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, t + 0.1);
-    });
-    tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power1.in" }, 10.8);
+    tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "power1.in" }, 7.4);
     window.__timelines["settings"] = tl;
   </script>
 </template>
