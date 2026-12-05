@@ -30,22 +30,6 @@ and runs on Apple Silicon and Intel.
   <small>Demo</small>
 </p>
 
-<table>
-  <tr>
-    <td align="center" valign="top" width="33%">
-      <img src="docs/status.png" alt="Status tab with Start & Hide and Clean now"><br>
-      <small>Status</small>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <img src="docs/settings.png" alt="Settings tab with folder, grouping, frequency and label options"><br>
-      <small>Settings</small>
-    </td>
-    <td align="center" valign="top" width="33%">
-      <img src="docs/info.png" alt="Info tab with version and Check for Updates"><br>
-      <small>Info</small>
-    </td>
-  </tr>
-</table>
 
 ## Install
 
