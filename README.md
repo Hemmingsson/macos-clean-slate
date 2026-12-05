@@ -61,8 +61,8 @@ Updates install from inside the app. [Release notes](https://github.com/Hemmings
 
 ## Use
 
-Pick your settings and click **Start & Hide**. Clean lives in the menu bar from then on
-and starts with your Mac.
+Pick your settings and click **Start & Hide**. Clean leaves the Dock, lives in the menu bar
+from then on and starts with your Mac.
 
 - **Clean now** from the menu bar or the window
 - Items go to `~/Documents/Desktop`, grouped by day, week, month or year
@@ -71,7 +71,7 @@ and starts with your Mac.
 - Name clashes become `Notes 2.txt`. Nothing is overwritten or deleted
 - **Quit** keeps the schedule for next login, **Quit & Stop cleaning** turns it off
 
-Open Clean again from Applications to show the window.
+Choose **Preferences…** in the menu bar to change settings.
 
 ## Development
 

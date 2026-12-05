@@ -4,7 +4,7 @@ import SwiftUI
 /// The "Clean Preferences" window: a titled NSWindow with a `.preference` NSToolbar whose
 /// selectable items swap the SwiftUI content and resize the window (top-left fixed).
 @MainActor
-final class PreferencesWindowController: NSObject, NSToolbarDelegate {
+final class PreferencesWindowController: NSObject, NSToolbarDelegate, NSWindowDelegate {
     static let shared = PreferencesWindowController()
 
     static let contentWidth: CGFloat = 360
@@ -57,6 +57,7 @@ final class PreferencesWindowController: NSObject, NSToolbarDelegate {
 
         window.title = "Clean Preferences"
         window.isReleasedWhenClosed = false
+        window.delegate = self
         window.toolbarStyle = .preference
         // See-through window: the desktop shows through a vibrant material.
         window.isOpaque = false
@@ -74,6 +75,8 @@ final class PreferencesWindowController: NSObject, NSToolbarDelegate {
     // MARK: - Showing
 
     func show() {
+        // A regular app (Dock icon + app menu) while the window is open.
+        NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
         if !window.isVisible {
             window.center()
@@ -83,6 +86,13 @@ final class PreferencesWindowController: NSObject, NSToolbarDelegate {
 
     func close() {
         window.close()
+    }
+
+    /// After Start & Hide the app leaves the Dock and lives in the menu bar only.
+    func windowWillClose(_ notification: Notification) {
+        if AppModel.shared.autoCleanEnabled {
+            NSApp.setActivationPolicy(.accessory)
+        }
     }
 
     func select(_ tab: Tab, animated: Bool = true) {
@@ -114,6 +124,8 @@ final class PreferencesWindowController: NSObject, NSToolbarDelegate {
         if #available(macOS 26.0, *) {
             let glass = NSGlassEffectView()
             glass.style = .regular
+            // Mostly solid: a hint of the desktop shows through.
+            glass.tintColor = NSColor.windowBackgroundColor.withAlphaComponent(0.7)
             glass.cornerRadius = 0
             glass.contentView = content
             return glass

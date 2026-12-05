@@ -11,6 +11,18 @@ struct CleanApp: App {
             Image(systemName: "rectangle")
         }
         .menuBarExtraStyle(.menu)
+        .commands {
+            CommandGroup(after: .appInfo) {
+                CheckForUpdatesView(updater: Updates.shared.updater)
+            }
+            CommandGroup(replacing: .appSettings) {
+                Button("Settings…") {
+                    PreferencesWindowController.shared.show()
+                }
+                .keyboardShortcut(",", modifiers: .command)
+            }
+            CommandGroup(replacing: .newItem) {}
+        }
     }
 }
 
@@ -27,6 +39,11 @@ struct MenuContent: View {
             model.openDestinationFolder()
         }
         Divider()
+        Button("Preferences…") {
+            PreferencesWindowController.shared.show()
+        }
+        .keyboardShortcut(",", modifiers: .command)
+        Divider()
         Button("Quit & Stop cleaning") {
             model.quitAndStopCleaning()
         }
@@ -42,7 +59,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         _ = Updates.shared
         AppModel.shared.start()
-        if !AppModel.shared.autoCleanEnabled {
+        if AppModel.shared.autoCleanEnabled {
+            // Started & hidden: live in the menu bar only.
+            NSApp.setActivationPolicy(.accessory)
+        } else {
             PreferencesWindowController.shared.show()
         }
     }
