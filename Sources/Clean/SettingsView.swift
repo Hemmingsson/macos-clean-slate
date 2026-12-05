@@ -50,7 +50,7 @@ struct SettingsView: View {
                         Image(systemName: "magnifyingglass.circle.fill")
                             .font(.system(size: 12))
                     }
-                    .buttonStyle(.bordered)
+                    .glassButton()
                     .help("Choose folder")
                 }
             }

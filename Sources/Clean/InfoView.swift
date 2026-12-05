@@ -24,12 +24,17 @@ struct InfoView: View {
                 .font(.system(size: 11))
                 .multilineTextAlignment(.center)
 
+            Text("Created by Mattias Hemmingsson")
+                .font(.system(size: 11, weight: .medium))
+                .padding(.top, 4)
+
             Text("Re-created in SwiftUI for modern macOS.")
                 .font(.system(size: 10))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
 
             CheckForUpdatesView(updater: Updates.shared.updater)
+                .glassButton()
                 .controlSize(.small)
                 .padding(.top, 6)
         }
