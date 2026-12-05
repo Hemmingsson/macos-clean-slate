@@ -37,9 +37,7 @@ macOS 14+ on Apple Silicon or Intel.
 
 1. Download [CleanSlate.zip](https://github.com/Hemmingsson/macos-clean-slate/releases/latest/download/CleanSlate.zip).
 2. Unzip and move **Clean Slate.app** to Applications.
-3. Open it. The first time, macOS may say it can't verify the developer: open
-   **System Settings → Privacy & Security** and click **Open Anyway**.
-4. Allow access to your Desktop and Documents folders when asked.
+3. Open it and allow access to your Desktop and Documents folders when asked.
 
 Updates install from inside the app. [Release notes](https://github.com/Hemmingsson/macos-clean-slate/releases/latest)
 
